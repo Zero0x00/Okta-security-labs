@@ -30,7 +30,7 @@ All artifacts come from a **throwaway Okta Integrator (dev) org**. Text artifact
 (real email → `jane.doe@example.com`; the sample log has IPs, geo, and session IDs replaced with
 placeholders).
 
-**Screenshots are intentionally excluded from this repository** — the originals contained PII
-(email, IP/geolocation, browser bookmarks, and Okta session cookies). Follow each lab's steps to
-reproduce them in your own org. The remaining dev-org identifiers in the XML (app ID, the public
-SAML signing certificate) are from a disposable free org and are safe to share.
+**Screenshots** are the owner's own captures, cropped and partially redacted. A few still show a
+dynamic IP or an already-public email; the owner has accepted that. Don't reuse any identifiers
+shown — they belong to a disposable dev org. The dev-org identifiers in the XML (app ID, public
+SAML signing certificate) are safe to share.

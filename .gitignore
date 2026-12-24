@@ -10,6 +10,3 @@ Thumbs.db
 *.key
 .env
 okta_api_token*
-
-# screenshots excluded from the repo (contain PII) — kept locally only
-lab-01-saml-sso/screenshots/
