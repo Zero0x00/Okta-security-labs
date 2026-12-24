@@ -1,0 +1,109 @@
+{
+  "_comment": "Sanitized Okta System Log event (eventType user.authentication.sso). PII replaced with placeholders: email -> jane.doe@example.com, IP -> 203.0.113.42 (TEST-NET-3), geo/ASN/session IDs -> example values. The teaching-relevant fields (userBehaviors, securityContext.risk, debugContext, authnContextClassRef, timestamps) are kept intact.",
+  "actor": {
+    "id": "00uEXAMPLEuserid000",
+    "type": "User",
+    "alternateId": "jane.doe@example.com",
+    "displayName": "Jane Doe",
+    "detailEntry": null
+  },
+  "client": {
+    "userAgent": {
+      "rawUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "os": "Mac OS X",
+      "browser": "CHROME"
+    },
+    "zone": "null",
+    "device": "Computer",
+    "id": null,
+    "ipAddress": "203.0.113.42",
+    "geographicalContext": {
+      "city": "Example City",
+      "state": "Example State",
+      "country": "United States",
+      "postalCode": "00000",
+      "geolocation": { "lat": 0.0, "lon": 0.0 }
+    }
+  },
+  "authenticationContext": {
+    "authenticationStep": 0,
+    "rootSessionId": "idxEXAMPLEsession000",
+    "externalSessionId": "idxEXAMPLEsession000"
+  },
+  "displayMessage": "User single sign on to app",
+  "eventType": "user.authentication.sso",
+  "outcome": { "result": "SUCCESS", "reason": null },
+  "published": "2026-12-24T21:58:45.659Z",
+  "securityContext": {
+    "asNumber": 64500,
+    "asOrg": "example isp",
+    "isp": "example",
+    "domain": "example.net",
+    "isProxy": false,
+    "risk": { "level": "LOW" },
+    "userBehaviors": [
+      { "name": "New Device", "result": "NEGATIVE" },
+      { "name": "New Geo-Location", "result": "NEGATIVE" },
+      { "name": "Velocity", "result": "NEGATIVE" },
+      { "name": "New State", "result": "NEGATIVE" },
+      { "name": "New IP", "result": "NEGATIVE" },
+      { "name": "New ASN", "result": "NEGATIVE" },
+      { "name": "New City", "result": "NEGATIVE" },
+      { "name": "New Country", "result": "NEGATIVE" }
+    ],
+    "tlsFingerprint": { "ja4": "t13d1517h2_8daaf6152771_a323666e1952" }
+  },
+  "severity": "INFO",
+  "debugContext": {
+    "debugData": {
+      "traceId": "EXAMPLE-trace-id",
+      "audience": "urn:lab:saml",
+      "subject": "jane.doe@example.com",
+      "signOnMode": "SAML 2.0",
+      "authenticationClassRef": "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport",
+      "authTime": "2026-12-24T21:55:26.847Z",
+      "issuer": "http://www.okta.com/exkEXAMPLEappid",
+      "initiationType": "IDP_INITIATED",
+      "dtHash": "EXAMPLE-device-token-hash",
+      "expiryTime": "2026-12-24T22:03:45.654Z",
+      "risk": "{level=LOW}",
+      "issuedAt": "2026-12-24T21:58:45.654Z",
+      "jti": "idEXAMPLEassertionid"
+    }
+  },
+  "legacyEventType": "app.auth.sso",
+  "transaction": { "type": "WEB", "id": "EXAMPLE-txn-id", "detail": {} },
+  "uuid": "EXAMPLE-uuid",
+  "version": "0",
+  "request": {
+    "ipChain": [
+      {
+        "ip": "203.0.113.42",
+        "geographicalContext": {
+          "city": "Example City",
+          "state": "Example State",
+          "country": "United States",
+          "postalCode": "00000",
+          "geolocation": { "lat": 0.0, "lon": 0.0 }
+        },
+        "version": "V4"
+      }
+    ]
+  },
+  "target": [
+    {
+      "id": "0oaEXAMPLEappinstance",
+      "type": "AppInstance",
+      "alternateId": "Lab-SAML",
+      "displayName": "Lab-SAML",
+      "detailEntry": { "signOnModeType": "SAML_2_0" }
+    },
+    {
+      "id": "0uaEXAMPLEappuser",
+      "type": "AppUser",
+      "alternateId": "jane.doe@example.com",
+      "displayName": "Jane Doe",
+      "detailEntry": null
+    }
+  ]
+}
