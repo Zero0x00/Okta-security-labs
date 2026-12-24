@@ -24,19 +24,13 @@ describe them from memory.
 2. Most labs run on the free **Okta Integrator Free Plan** ([developer.okta.com](https://developer.okta.com)).
 3. Do the steps yourself — the value is in the capture/break/investigate loop, not the reading.
 
-## ⚠️ Privacy note (read before making this repo public)
+## Privacy note
 
-All artifacts come from a **throwaway Okta Integrator (dev) org**. Text artifacts have been
-sanitized (real email → `jane.doe@example.com`; the sample log has IPs, geo, and session IDs
-replaced with placeholders).
+All artifacts come from a **throwaway Okta Integrator (dev) org**. Text artifacts are sanitized
+(real email → `jane.doe@example.com`; the sample log has IPs, geo, and session IDs replaced with
+placeholders).
 
-**Screenshots have NOT been blurred.** They may still show a real email address, dev-org
-subdomain, IP/geolocation, browser bookmarks, and app identifiers. Before flipping this repo to
-public:
-
-- [ ] Blur or crop email / name in screenshots
-- [ ] Blur the browser bookmarks bar and any personal tabs/extensions
-- [ ] Remove or blur IP / geolocation shown in any System Log screenshots
-- [ ] Decide whether to keep the dev-org subdomain visible
-
-Until then, keep the repo **private**.
+**Screenshots are intentionally excluded from this repository** — the originals contained PII
+(email, IP/geolocation, browser bookmarks, and Okta session cookies). Follow each lab's steps to
+reproduce them in your own org. The remaining dev-org identifiers in the XML (app ID, the public
+SAML signing certificate) are from a disposable free org and are safe to share.

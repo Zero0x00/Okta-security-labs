@@ -59,23 +59,23 @@ Name it `Lab-SAML`, then on the **Configure SAML** step enter:
 > `httpbin.org/post` is a free "echo" endpoint that acts as our Service Provider — it just
 > prints back whatever it receives, so we can *see* the raw `SAMLResponse`.
 
-![Create SAML config](screenshots/01-create-saml-config.webp)
-![Set application username to Email](screenshots/02-app-username-email.webp)
+> 📸 _Create SAML config_ — screenshot omitted from repo (reproduce by following the steps).
+> 📸 _Set application username to Email_ — screenshot omitted from repo (reproduce by following the steps).
 
 Finish the wizard. On the app's **Sign On** tab you'll find the **IdP-side values** Okta
 hands to the SP — Metadata URL, Issuer, Sign-on URL, and the **Signing Certificate**:
 
-![Sign On metadata — IdP values](screenshots/03-signon-metadata-idp-values.webp)
+> 📸 _Sign On metadata — IdP values_ — screenshot omitted from repo (reproduce by following the steps).
 
 Scroll down to see the **SAML Signing Certificates** (note SHA-2 is *Active*, legacy SHA-1 is
 *Inactive* — correct posture) and the app's **Authentication policy** (here: `Any two factors`,
 assigned automatically by default — you didn't set it):
 
-![Signing certs and auth policy](screenshots/04-signing-certs-and-auth-policy.webp)
+> 📸 _Signing certs and auth policy_ — screenshot omitted from repo (reproduce by following the steps).
 
 Finally, **assign the app to yourself**: app → **Assignments → Assign → Assign to People**.
 
-![Assign app to user](screenshots/06-assign-app-to-user.webp)
+> 📸 _Assign app to user_ — screenshot omitted from repo (reproduce by following the steps).
 
 ---
 
@@ -84,13 +84,13 @@ Finally, **assign the app to yourself**: app → **Assignments → Assign → As
 1. Open **SAML-tracer**, then launch the `Lab-SAML` tile.
 2. SAML-tracer shows the request chain; `httpbin` echoes the base64 `SAMLResponse`:
 
-![SAML-tracer network](screenshots/07-saml-tracer-network.webp)
-![httpbin shows the SAMLResponse](screenshots/08-httpbin-good-samlresponse.webp)
+> 📸 _SAML-tracer network_ — screenshot omitted from repo (reproduce by following the steps).
+> 📸 _httpbin shows the SAMLResponse_ — screenshot omitted from repo (reproduce by following the steps).
 
 3. Decode the base64 and pretty-print the XML (SAML-tracer's SAML tab decodes it for you;
    or paste into an XML viewer):
 
-![Decoded assertion tree](screenshots/09-decoded-assertion-tree.webp)
+> 📸 _Decoded assertion tree_ — screenshot omitted from repo (reproduce by following the steps).
 
 ➡️ The decoded result is saved as [`artifacts/assertion-valid.xml`](artifacts/assertion-valid.xml) (email redacted).
 
@@ -104,9 +104,9 @@ This is the point of the lab. **Break one field, re-login, observe.**
 
 App → **General → SAML Settings → Edit** → change **Audience URI** to `urn:lab:WRONG`. Save, re-login, re-capture.
 
-![Broken audience config](screenshots/10-broken-audience-config.webp)
-![httpbin broken SAMLResponse](screenshots/11-httpbin-broken-samlresponse.webp)
-![Decoded broken audience](screenshots/12-decoded-broken-audience.webp)
+> 📸 _Broken audience config_ — screenshot omitted from repo (reproduce by following the steps).
+> 📸 _httpbin broken SAMLResponse_ — screenshot omitted from repo (reproduce by following the steps).
+> 📸 _Decoded broken audience_ — screenshot omitted from repo (reproduce by following the steps).
 
 ➡️ Saved as [`artifacts/assertion-broken-audience.xml`](artifacts/assertion-broken-audience.xml).
 
@@ -120,8 +120,8 @@ audience mismatch" error — and the **Okta System Log shows success**. That's w
 
 Change **Name ID format** to `Transient`, re-login. The `<NameID Format=...>` attribute changes.
 
-![NameID transient + Force Auth](screenshots/13-nameid-transient-force-auth.webp)
-![Decoded NameID transient](screenshots/14-decoded-nameid-transient.webp)
+> 📸 _NameID transient + Force Auth_ — screenshot omitted from repo (reproduce by following the steps).
+> 📸 _Decoded NameID transient_ — screenshot omitted from repo (reproduce by following the steps).
 
 > Gotcha captured here: the Format changed to `transient`, but the **value is still the email** —
 > because `Format` is only a *label*; the value comes from the **Application username** setting
@@ -320,7 +320,7 @@ Reviewing the `Lab-SAML` config *as a threat*, not just as an admin:
 | [`artifacts/assertion-broken-audience.xml`](artifacts/assertion-broken-audience.xml) | The same login with `Audience = urn:lab:WRONG` — still signed & `Success` |
 | [`artifacts/sample-system-log-event.json`](artifacts/sample-system-log-event.json) | Sanitized `user.authentication.sso` System Log event |
 
-> All artifacts and screenshots are from a throwaway Okta **Integrator (dev) org**. The real
-> email in the original capture has been replaced with `jane.doe@example.com`. **Screenshots
-> have not been blurred** and may still show dev-org identifiers — see the repo README before
-> making this public.
+> All artifacts are from a throwaway Okta **Integrator (dev) org**; the real email in the
+> original capture has been replaced with `jane.doe@example.com`. **Screenshots are
+> intentionally excluded from this repository** — the originals contained PII (email,
+> IP/geolocation, Okta session cookies). Reproduce them yourself by following the steps above.
