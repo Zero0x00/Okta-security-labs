@@ -1,0 +1,25 @@
+{
+  "_comment": "Decoded Okta OIDC id_token (JWT). Sanitized. Dev org; token expired. The id_token's aud is the CLIENT ID (the app) — NOT an API. sub is the stable Okta user ID, not email. amr lists how the user authenticated: pwd (password), mfa (second factor), pop (proof-of-possession / WebAuthn passkey). nonce echoes the value sent on /authorize (replay defense); at_hash binds this id_token to the access_token.",
+  "header": {
+    "kid": "5r-HQqTDYGA-<dev-org-signing-key-id>",
+    "alg": "RS256"
+  },
+  "payload": {
+    "sub": "00u1bc9d<okta-user-id>",
+    "ver": 1,
+    "iss": "https://integrator-5322683.okta.com/oauth2/default",
+    "aud": "0oa1bclz4mkvABExH698",
+    "iat": 1798228470,
+    "exp": 1798232070,
+    "jti": "ID.<redacted-token-id>",
+    "amr": [
+      "pop",
+      "mfa",
+      "pwd"
+    ],
+    "idp": "00o1bc98<okta-idp-id>",
+    "nonce": "<nonce-echoed-from-authorize-request>",
+    "auth_time": 1798228373,
+    "at_hash": "<base64url-hash-of-access-token>"
+  }
+}

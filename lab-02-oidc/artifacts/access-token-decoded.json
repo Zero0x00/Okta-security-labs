@@ -1,0 +1,22 @@
+{
+  "_comment": "Decoded Okta OAuth 2.0 access token (JWT). Sanitized: email replaced with a placeholder. Captured from a throwaway Integrator (dev) org; the token is long expired. The access token's aud is the API/resource server (api://default) — NOT the client. An API validates: signature (RS256 via JWKS), iss, aud, exp, and the required scp.",
+  "header": {
+    "kid": "5r-HQqTDYGA-<dev-org-signing-key-id>",
+    "alg": "RS256"
+  },
+  "payload": {
+    "ver": 1,
+    "jti": "AT.<redacted-token-id>",
+    "iss": "https://integrator-5322683.okta.com/oauth2/default",
+    "aud": "api://default",
+    "iat": 1798228470,
+    "exp": 1798232070,
+    "cid": "0oa1bclz4mkvABExH698",
+    "uid": "00u1bc9d<okta-user-id>",
+    "scp": [
+      "openid"
+    ],
+    "auth_time": 1798228373,
+    "sub": "jane.doe@example.com"
+  }
+}

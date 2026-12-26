@@ -13,7 +13,7 @@ describe them from memory.
 | # | Lab | Covers |
 |---|---|---|
 | 01 | [SAML 2.0 SSO](lab-01-saml-sso/) | SAML app build, decode an assertion, break Audience/NameID, read & query the System Log, PII/GDPR |
-| 02 | OIDC (planned) | Auth code + PKCE, JWT vs SAML assertion, `/userinfo` |
+| 02 | [OIDC + OAuth 2.0](lab-02-oidc/) | OIDC SPA + PKCE, 3-gate policy debugging, DPoP, decode id_token vs access_token, JWT vs SAML |
 | 03 | SCIM & lifecycle (planned) | Groups, provisioning/deprovisioning, joiner-mover-leaver |
 | 04 | MFA & auth policies (planned) | Factors, phishing-resistant MFA, step-up |
 | 05 | Incident response (planned) | System Log investigation, session pivot, containment |
